@@ -1,0 +1,59 @@
+"""
+Example requests for testing the Image Generator API.
+Use with curl, Postman, or any HTTP client.
+"""
+
+# 1. Health Check
+GET http://localhost:8000/health
+
+# 2. Generate Batch (Main endpoint)
+POST http://localhost:8000/api/v1/batch/generate
+Content-Type: application/json
+
+{
+  "company_label": "Café Premium",
+  "manual_text": "Café de especialidad de la mejor calidad, tostado artesanalmente",
+  "brand_axes": ["emocional", "cercano", "moderno"],
+  "num_phrases": 5,
+  "image_options": {
+    "aspect_ratio": "square_1_1",
+    "style_instructions": "realista, limpio, publicitario, fotografía profesional"
+  }
+}
+
+# 3. Get Job by ID
+GET http://localhost:8000/api/v1/jobs/{job_id}
+
+# 4. List Jobs
+GET http://localhost:8000/api/v1/jobs?skip=0&limit=10
+
+# 5. Get Job Summary
+GET http://localhost:8000/api/v1/jobs/{job_id}/summary
+
+# 6. Get Storage Stats
+GET http://localhost:8000/api/v1/storage/stats
+
+# ========================================
+# CURL Examples
+# ========================================
+
+# Health check
+# curl http://localhost:8000/health
+
+# Generate batch
+# curl -X POST http://localhost:8000/api/v1/batch/generate \
+#   -H "Content-Type: application/json" \
+#   -d '{
+#     "company_label": "Restaurante Italiano",
+#     "num_phrases": 3,
+#     "brand_axes": ["auténtico", "familiar", "tradicional"]
+#   }'
+
+# Get job (replace with actual job_id)
+# curl http://localhost:8000/api/v1/jobs/{job_id}
+
+# List jobs
+# curl http://localhost:8000/api/v1/jobs
+
+# Storage stats
+# curl http://localhost:8000/api/v1/storage/stats
